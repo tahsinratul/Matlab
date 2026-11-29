@@ -25,7 +25,7 @@ C1=0;
 C2=0;
 h=(b-a)/(n-1);
 k=(tf-0)/(m-1);
-r=(c*k)/h;
+r=(c*k)/h
 s1=1-r^2;
 s2=2-2*r^2;
 u=zeros(n,m);
@@ -53,14 +53,10 @@ ylabel('t-axis');
 zlabel('u(x,t)');
 hold off
 figure(2)
-x=linspace(a,b,n);
-sum=0.0;
-for i=1:n
-    v1(i)=u(i,m);%approximate solution depends on the value of m
-    v2(i)=cos(tf)*sin(x(i)); %Exact solution at t=0.04
-    sum=sum+(v1(i)-v2(i))*(v1(i)-v2(i));
-end
-rmse=sqrt(sum/n)
+x  = linspace(a,b,n);
+v1 = u(:,m)'; %Approximate
+v2=cos(tf)*sin(x); %Exact solution at t=0.04
+rmse = sqrt(sum((v1-v2).^2)/n)
 plot(x,v1,'-r')
 hold on
 stem(x,v2,'--*b')
