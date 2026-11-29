@@ -51,7 +51,7 @@
         end
     end
     figure(1)
-    surfc(u);
+    surfc(u');
     colorbar
     grid on
     xlabel('x-axis');
@@ -65,6 +65,7 @@
             z(i,j)=f(x(i),y(j));
         end
     end
+    disp([x' u(:,5) z(:,5) abs(u(:,5)-z(:,5))])
     plot(x,z,'*')
     hold on
     plot(x,u(:,:),'r')
