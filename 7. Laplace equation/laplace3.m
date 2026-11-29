@@ -3,8 +3,8 @@
 % d^2u/dx^2 + d^2u/dy^2 = 0,   0 < x < 1,  0 < y < 1
 %
 % subject to the conditions
-% u(x,0) = 10    and   u(x,1) = 0,   0 <= x <= 1
-% u(0,y) = 0     and   u(1,y) = 0,   0 <= y <= 1
+% u(x,0) = 10   and   u(x,1) = 0,   0 <= x <= 1
+% u(0,y) = 0    and   u(1,y) = 0,   0 <= y <= 1
 %
 % using the finite difference algorithm.
 
@@ -12,21 +12,27 @@ function laplace3
 clc
 clf
 clear all
+a=0;
+b=1;
+c=0;
+d=1;
 n=9;
 m=9;
 u=zeros(n,m);
+x=linspace(a,b,n);
+y=linspace(c,d,m);
+for i=1:n
+    u(i,1)=10;      % y = 0
+    u(i,m)=0;       % y = 1
+end
+for j=2:m-1
+    u(1,j)=0;       % x = 0
+    u(n,j)=0;       % x = 1
+end
 for i=1:n
     for j=1:m
-        h(i,j)=0.0001;
+        t(i,j)=0.0001;
     end
-end
-for i=1:n
-    u(i,1)=10;
-    u(i,m)=0;
-end
-for j=1:m-1
-    u(1,j)=0;
-    u(n,j)=0;
 end
 for k=1:1000
     temp1=u';
@@ -36,25 +42,23 @@ for k=1:1000
         end
     end
     temp2=u';
-    if (abs(temp2-temp1))<h
+    if (abs(temp1-temp2)<t)
         u'
         k
-        break
+        break;
     end
 end
 figure(1)
-surfc(u')
+surfc(u');
 colorbar
 grid on
 xlabel('x-axis');
 ylabel('y-axis');
 zlabel('u(x,y)');
-hold off
-title('solution of laplace equation');
+title('Solution of laplace equation using finite difference method')
 figure(2)
-x=linspace(0,1,n);
 plot(x,u,'-r')
 grid on
 xlabel('x-axis');
-ylabel('y-axis');
-title('solution of laplace equation');
+ylabel('u(x,y)');
+title('Solution of laplace equation using finite difference method')
