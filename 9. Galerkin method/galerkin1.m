@@ -11,32 +11,34 @@ function galerkin1
 clc
 clf
 clear all
+a = 0;
+b = 1;
 n = 6;
-A = zeros(n,n);
-B = zeros(n,1);
+m = 20;
+x = linspace(a, b, m);
+y = zeros(size(x));
+A = zeros(n, n);
+D = zeros(n, 1);
 for i = 1:n
-    B(i) = 1/(i+1);
+    D(i) = 1/(i+1);
     for j = 1:n
         A(i,j) = j/(i+j) + 1/(i+j+1);
     end
 end
-C = A\B;
-x = linspace(0,1,20);
-yG = zeros(size(x));
+c = A^(-1)*D;
 for j = 1:n
-    yG = yG + C(j).*x.^j;
+    y = y + c(j)*x.^j;
 end
-yE = 1 - exp(-x);
-figure
-plot(x,yE,'*k')
+ey = 1 - exp(-x);
+plot(x, y, '-b')
 hold on
-plot(x,yG,'-r')
-xlabel('x')
-ylabel('y(x)')
-title('Galerkin Weighted Residual Method')
-legend('Exact Solution','Galerkin Approximation')
+plot(x, ey, '*k')
 grid on
-fprintf(' x approximate exact absolute error \n')
-for i=1:length(x)
-    fprintf('%11.8f %11.8f %11.8f %11.8f\n', x(i), yG(i), yE(i), abs(yE(i)-yG(i)));
+hold off
+legend('Galerkin approximation', 'exact solution')
+xlabel('x axis');
+ylabel('y axis');
+fprintf('     x        approximate    exact      Abserror\n');
+for i = 1:m
+    fprintf('%11.5f %11.5f %11.5f %11.5f\n', x(i), y(i), ey(i), abs(ey(i)-y(i)));
 end

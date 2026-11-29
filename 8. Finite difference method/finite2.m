@@ -32,10 +32,6 @@ for i=2:n
 end
 y=A^(-1)*D;
 ey=(1/6)*x.^3.*exp(x)-(5/3)*x.*exp(x)+2*exp(x)-x-2;
-fprintf('     x        approximate    exact      Difference\n');
-for i=1:n+1
-    fprintf('%11.5f %11.5f %11.5f %11.5f\n',x(i),y(i),ey(i),ey(i)-y(i));
-end
 plot(x,y,'-b')
 hold on
 plot(x,ey,'*k')
@@ -45,6 +41,10 @@ legend('Approximate solution','actual solution')
 xlabel('x axis');
 ylabel('y axis');
 title('Finite Difference method')
+fprintf('     x        approximate    exact      Difference\n');
+for i=1:n+1
+    fprintf('%11.5f %11.5f %11.5f %11.5f\n',x(i),y(i),ey(i),ey(i)-y(i));
+end
 function z=p(x)
 z=2;
 function z=q(x)

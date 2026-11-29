@@ -32,10 +32,6 @@ for i=2:n
 end
 y=A^(-1)*D;                      
 ey=cos(x)+((1-cos(1))/sin(1))*sin(x)-1;
-fprintf('     x        approximate    exact      Difference\n');
-for i=1:n+1
-    fprintf('%11.5f %11.5f %11.5f %11.5f\n',x(i),y(i),ey(i),ey(i)-y(i));
-end
 plot(x,y,'-b')
 hold on
 plot(x,ey,'*k')
@@ -44,6 +40,10 @@ hold off
 legend('Approximate solution','actual solution')
 xlabel('x axis'); 
 ylabel('y axis');
+fprintf('     x        approximate    exact      Difference\n');
+for i=1:n+1
+    fprintf('%11.5f %11.5f %11.5f %11.5f\n',x(i),y(i),ey(i),ey(i)-y(i));
+end
 function z=p(x)
 z=0;
 function z=q(x)
