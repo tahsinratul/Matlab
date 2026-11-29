@@ -53,7 +53,7 @@
     x  = linspace(a,b,n);
     v1 = u(:,m)'; %Approximate
     v2=exp(-tf)*sin(x); %Exact solution at t=0.5
-    rmse = sqrt(sum((v1-v2).^2)/n);
+    rmse = sqrt(sum((v1-v2).^2)/n)
     plot(x,v1,'-r')
     hold on
     stem(x,v2,'--*b')
