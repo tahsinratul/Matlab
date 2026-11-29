@@ -51,8 +51,12 @@
     hold off
     figure (2)
     x  = linspace(a,b,n);
-    v1 = u(:,m)'; %Approximate
-    v2=exp(-tf)*sin(x); %Exact solution at t=0.5
+    disp('Approximate=')
+    v1 = u(:,m)' %Approximate
+    disp('Exact=')
+    v2=exp(-tf)*sin(x) %Exact solution at t=0.5
+    disp('Error=')
+    err = abs(v1-v2)
     rmse = sqrt(sum((v1-v2).^2)/n)
     plot(x,v1,'-r')
     hold on

@@ -65,6 +65,12 @@ v=zeros(n,m);
 for j=1:m
     v(:,j)=g(x,(j-1)*k);
 end
+disp('Approximate=')
+v1 = u(:,m)'      %Approximate at t=0.04
+disp('Exact=')
+v2 = v(:,m)'     %Exact at t=0.04
+disp('Error=')
+err = abs(v1-v2)  
 plot(x,u)             
 hold on
 plot(x,v,'*k')        
