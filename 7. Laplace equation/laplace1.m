@@ -27,7 +27,7 @@
         u(i,1)=2*log(x(i));
         u(i,m)=log(x(i)^2+1);
     end
-    for j=2:m
+    for j=2:m-1
         u(1,j)=log(y(j)^2+1);
         u(n,j)=log(y(j)^2+4);
     end

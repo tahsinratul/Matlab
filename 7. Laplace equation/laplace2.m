@@ -23,16 +23,16 @@
     u=zeros(n,m);
     x=linspace(a,b,n);
     y=linspace(c,d,m);
-    for i=1:m
+    for i=1:n
         u(i,1)=0;
-        u(i,n)=x(i);
+        u(i,m)=x(i);
     end
-    for j=2:n
+    for j=2:m-1
         u(1,j)=0;
-        u(m,j)=y(j);
+        u(n,j)=y(j);
     end
-    for i=1:m
-        for j=1:n
+    for i=1:n
+        for j=1:m
             t(i,j)=0.0001;
         end
     end
@@ -71,5 +71,5 @@
     xlabel('X- axis')
     ylabel('Y- axis')
     title('Solution of laplace equation using finite difference method')
-    function z1=f(x,y)
-    z1=x*y;
+    function z=f(x,y)
+    z=x*y;
