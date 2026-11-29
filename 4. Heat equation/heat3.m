@@ -47,14 +47,10 @@
     zlabel('u(x,t)');
     hold off
     figure (2)
-    x=linspace(a,b,n);
-    sum=0.0;
-    for i=1:n
-        v1(i)=u(i,m);%approximate solution depends on the value of m
-        v2(i)=exp(-tf)*cos(pi*(x(i)-(1/2))); %Exact solution at t=0.4
-        sum=sum+(v1(i)-v2(i))*(v1(i)-v2(i));
-    end
-    rmse=sqrt(sum/n)
+    x  = linspace(a,b,n);
+    v1 = u(:,m)'; %Approximate
+    v2=exp(-tf)*cos(pi*(x-(1/2))); %Exact solution at t=0.4
+    rmse = sqrt(sum((v1-v2).^2)/n);
     plot(x,v1,'-r')
     hold on
     stem(x,v2,'--*b')
