@@ -30,7 +30,7 @@ for i=2:n
     A(i,i+1)=1-h/2*p(x(i));
     D(i)=h^2*r(x(i));
 end
-y=A\D;                      
+y=A^(-1)*D;                      
 ey=cos(x)+((1-cos(1))/sin(1))*sin(x)-1;
 fprintf('     x        approximate    exact      Difference\n');
 for i=1:n+1
