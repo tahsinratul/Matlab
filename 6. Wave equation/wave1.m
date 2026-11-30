@@ -34,8 +34,9 @@ for j=1:m
     u(n,j)=C2;
 end
 for i=2:n-1
-    u(i,1)=f(a+(i-1)*h);
-    u(i,2)=s1*f(a+h*(i-1))+k*g(a+h*(i-1))+(r^2)/2*(f(a+(i-2)*h)+f(a+i*h));
+    xi = a + (i-1)*h;
+    u(i,1) = f(xi);
+    u(i,2) = s1*f(xi) + k*g(xi) + (r^2/2)*(f(xi-h) + f(xi+h));
 end
 for j=3:m
     for i=2:n-1

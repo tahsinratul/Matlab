@@ -32,7 +32,8 @@
         u(n,j)=C2;
     end
     for i=2:n-1
-        u(i,1)=f(a+(i-1)*h);
+        xi= a+(i-1)*h;
+        u(i,1)=f(xi);
     end
     for j=2:m
         for i=2:n-1
