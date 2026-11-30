@@ -16,7 +16,7 @@ for i=1:n
     m(i)=(y(i+1)-y(i))/h(i);
 end
 for i=1:n-1
-    A(i,i)=2*(h(i)+h(i+1));
+    A(i,i)=2*(h(i+1)+h(i));
     b(i)=6*(m(i+1)-m(i));
 end
 for i=2:n-1
