@@ -77,7 +77,6 @@ hold on
 plot(x,v,'*k')        
 grid on
 title('heat distribution');
-legend('approximate solution','actual solution');
 function z=f(x)
 z=sin(x);
 function z=g(x,t)
