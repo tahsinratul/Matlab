@@ -25,9 +25,9 @@ A(n+1,n+1)=1;
 D(1)=alpha;
 D(n+1)=beta;
 for i=2:n
-    A(i,i-1)=1+h/2*p(x(i));
+    A(i,i-1)=(1+h/2)*p(x(i));
     A(i,i)=-h^2*q(x(i))-2;
-    A(i,i+1)=1-h/2*p(x(i));
+    A(i,i+1)=(1-h/2)*p(x(i));
     D(i)=h^2*r(x(i));
 end
 y=A^(-1)*D;                      
