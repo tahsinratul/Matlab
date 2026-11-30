@@ -46,6 +46,6 @@ for j=1:length(p)
     end
 end
 fprintf('interpolating points interpolated values\n');
-for i=1:length(p)
-    fprintf( '%11.8f %11.8f \n',p(i),sp(i));
+for j=1:length(p)
+    fprintf( '%11.8f %11.8f \n',p(j),sp(j));
 end
