@@ -36,11 +36,8 @@ for j=1:length(p)
         sx=x(i):.01:x(i+1);
         F=(w(i+1)/(6*h(i)))*(sx-x(i)).^3-(w(i)/(6*h(i)))*(sx-x(i+1)).^3+(y(i+1)/h(i)-w(i+1)*h(i)/6)*(sx-x(i))-(y(i)/h(i)-w(i)*h(i)/6)*(sx-x(i+1));
         plot(sx,F,'r')
-        if (p(j)>=x(i)&& p(j)<x(i+1))
+        if (p(j)>=x(i)&& p(j)<=x(i+1))
             sp(j)=(w(i+1)/(6*h(i)))*(p(j)-x(i))^3-(w(i)/(6*h(i)))*(p(j)-x(i+1))^3+(y(i+1)/h(i)-w(i+1)*h(i)/6)*(p(j)-x(i))-(y(i)/h(i)-w(i)*h(i)/6)*(p(j)-x(i+1));
-            stem(p(j),sp(j),'*k');
-        elseif(p(j)==x(n+1))
-            sp(j)=y(n+1);
             stem(p(j),sp(j),'*k');
         end
     end
